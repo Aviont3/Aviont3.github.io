@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avionte Williams — Software Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Kalam:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --page-paper:#fdfcf6;
+  --page-line:#cfe0f1;
+  --page-margin:#e05a5a;
+  --page-ink:#1d3c8f;
+  --page-ink-soft:#4b65ad;
+  --page-pencil:#55575c;
+  --page-desk:#2b2d31;
+  --page-sticky:#fff3a3;
+  --page-hand:'Caveat','Comic Sans MS',cursive;
+  --page-body:'Kalam','Segoe Print','Bradley Hand',cursive;
+  --lh:32px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--page-desk);font-family:var(--page-body);color:var(--page-pencil);
+  display:flex;flex-direction:column;align-items:center;padding:28px 12px 40px;}
+
+/* tabs */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:-2px;z-index:2}
+.tab{font-family:var(--page-hand);font-size:22px;border:0;cursor:pointer;padding:6px 16px 4px;
+  border-radius:8px 8px 0 0;background:#e9e6da;color:var(--page-pencil);transform:translateY(4px);transition:transform .2s}
+.tab:hover{transform:translateY(0)}
+.tab[aria-current="true"]{background:var(--page-paper);color:var(--page-ink);transform:translateY(0)}
+
+/* notebook */
+.notebook{position:relative;width:min(860px,100%);perspective:2200px}
+.spiral{position:absolute;left:-14px;top:24px;bottom:24px;width:34px;z-index:5;
+  background:repeating-linear-gradient(to bottom,transparent 0 14px,#9aa0a8 14px 18px,#e3e6ea 18px 20px,#9aa0a8 20px 24px,transparent 24px 38px);
+  border-radius:20px;}
+.page{position:absolute;inset:0;background:
+   linear-gradient(to right,transparent 70px,var(--page-margin) 70px 72px,transparent 72px),
+   repeating-linear-gradient(to bottom,transparent 0 calc(var(--lh) - 1px),var(--page-line) calc(var(--lh) - 1px) var(--lh)),
+   var(--page-paper);
+  background-position:0 0,0 88px,0 0;
+  border-radius:4px 10px 10px 4px;box-shadow:0 20px 40px rgba(0,0,0,.35);
+  padding:88px 40px 60px 100px;line-height:var(--lh);
+  transform-origin:left center;transition:transform .7s cubic-bezier(.3,.7,.3,1),opacity .7s;
+  backface-visibility:hidden;overflow:hidden}
+.page::before{content:"";position:absolute;left:0;top:0;bottom:0;width:30px;
+  background:radial-gradient(circle at 15px 50%,var(--page-desk) 6px,transparent 7px) 0 0/30px 38px repeat-y;}
+.page.flipped{transform:rotateY(-105deg);opacity:0;pointer-events:none}
+.page.under{transform:none}
+.sizer{visibility:hidden;position:relative}
+
+h1,h2,h3{font-family:var(--page-hand);color:var(--page-ink);margin:0;font-weight:700}
+h1{font-size:clamp(48px,9vw,86px);line-height:1}
+h2{font-size:clamp(36px,6vw,54px);line-height:var(--lh);margin-bottom:var(--lh)}
+h3{font-size:30px;line-height:var(--lh)}
+p,li{font-size:19px;margin:0 0 var(--lh)}
+ul{padding-left:20px;margin:0 0 var(--lh)}
+a{color:var(--page-ink)}
+.ink{color:var(--page-ink)}
+.date{position:absolute;top:30px;right:40px;font-family:var(--page-hand);font-size:24px;color:var(--page-ink-soft)}
+.pnum{position:absolute;bottom:18px;right:40px;font-family:var(--page-hand);font-size:22px;color:var(--page-ink-soft)}
+
+.underline{background:linear-gradient(transparent 62%,rgba(255,226,80,.75) 62% 92%,transparent 92%);padding:0 4px}
+.circled{position:relative;display:inline-block;padding:0 10px}
+.circled::after{content:"";position:absolute;inset:-4px -2px;border:2.5px solid var(--page-margin);border-radius:50%;transform:rotate(-3deg)}
+
+.sticky{background:var(--page-sticky);padding:16px 20px;font-family:var(--page-hand);font-size:24px;line-height:1.25;
+  color:#4a4426;box-shadow:2px 6px 12px rgba(0,0,0,.18);transform:rotate(2.5deg);max-width:260px;position:relative}
+.sticky::before{content:"";position:absolute;top:-12px;left:50%;width:80px;height:24px;margin-left:-40px;
+  background:rgba(255,255,255,.55);transform:rotate(-4deg)}
+.row{display:grid;grid-template-columns:1.4fr 1fr;gap:32px;align-items:start}
+.row>*{min-width:0}
+
+.project{border-left:3px dashed var(--page-ink-soft);padding-left:16px;margin-bottom:var(--lh)}
+.project p{margin-bottom:0}
+.tags{font-family:var(--page-hand);font-size:22px;color:var(--page-margin)}
+.skills{display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:var(--lh)}
+.skills span{font-family:var(--page-hand);font-size:26px;color:var(--page-ink)}
+.skills span::before{content:"✓ ";color:var(--page-margin)}
+.doodle{stroke:var(--page-ink);fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.doodle.red{stroke:var(--page-margin)}
+.float-r{float:right;margin:0 0 10px 16px}
+
+/* controls */
+.controls{display:flex;gap:18px;align-items:center;margin-top:22px;color:#e9e6da;font-family:var(--page-hand);font-size:24px}
+.controls button{font-family:var(--page-hand);font-size:24px;background:none;color:#e9e6da;border:2px solid #e9e6da;
+  border-radius:30px 26px 32px 24px;padding:4px 20px;cursor:pointer}
+.controls button:disabled{opacity:.3;cursor:default}
+.controls button:not(:disabled):hover{background:#e9e6da;color:var(--page-desk)}
+
+@media (max-width:640px){
+  .page{padding:80px 18px 60px 82px}
+  .page{background-position:0 0,0 80px,0 0}
+  .row{grid-template-columns:1fr}
+  .date{right:18px}
+  .sticky{max-width:none}
+}
+@media (prefers-reduced-motion:reduce){.page{transition:none}}
+</style>
+</head>
+<body>
+
+<nav class="tabs" id="tabs"></nav>
+
+<div class="notebook" id="book">
+  <div class="spiral"></div>
+
+  <!-- PAGE 1: COVER -->
+  <section class="page" data-title="Hi!">
+    <div class="date">Dec 13, 2026</div>
+    <p class="ink" style="font-family:var(--page-hand);font-size:30px">notes on...</p>
+    <h1>Avionte<br>Williams</h1>
+    <p style="font-size:24px;margin-top:var(--lh)">NYC-based software engineer. I build <span class="underline">full-stack apps with React, Python and Node</span> — and I sketch them in a notebook first.</p>
+    <div class="row">
+      <div>
+        <p>→ Flip through: <b class="ink">About</b>, <b class="ink">Projects</b>, <b class="ink">Skills</b>, <b class="ink">Contact</b>.</p>
+        <p style="font-size:16px">(use the tabs, the buttons, or your ← → keys)</p>
+      </div>
+      <div class="sticky">Open to software engineering roles — let's talk!</div>
+    </div>
+    <svg class="float-r" width="150" height="110" viewBox="0 0 150 110" aria-hidden="true">
+      <path class="doodle" d="M20 85 L20 30 L75 10 L130 30 L130 85 Z M20 30 L75 50 L130 30 M75 50 L75 100"/>
+      <path class="doodle red" d="M40 95 q10 -12 20 0 t20 0 t20 0"/>
+    </svg>
+    <div class="pnum">1</div>
+  </section>
+
+  <!-- PAGE 2: ABOUT -->
+  <section class="page" data-title="About">
+    <div class="date">about me</div>
+    <h2>I like turning messy ideas into working software</h2>
+    <div class="row">
+      <div>
+        <p>I'm a full-stack engineer in New York City — a Marcy Lab School alum and Google V-SWEP fellow. I like owning the whole stack: designing the API, wiring the database, and polishing the UI until it feels right.</p>
+        <p>Lately I've been focused on <span class="circled ink">AI-powered apps</span> and tools that make everyday workflows easier.</p>
+        <p>Outside code I run a small tufting rug studio, where I design and make custom rugs by hand.</p>
+      </div>
+      <div>
+        <div class="sticky" style="transform:rotate(-3deg)">Currently:<br>• building <b>Net-Care</b><br>• Associate Engineer<br>• practicing system design</div>
+        <svg width="190" height="130" viewBox="0 0 190 130" aria-hidden="true" style="margin-top:28px">
+          <rect class="doodle" x="20" y="20" width="120" height="80" rx="6"/>
+          <path class="doodle" d="M40 50 l15 12 -15 12 M65 76 h30"/>
+          <path class="doodle red" d="M150 30 q25 10 15 40 M160 72 l5 -4 3 6"/>
+          <path class="doodle" d="M60 112 h40"/>
+        </svg>
+      </div>
+    </div>
+    <div class="pnum">2</div>
+  </section>
+
+  <!-- PAGE 3: PROJECTS -->
+  <section class="page" data-title="Projects">
+    <div class="date">things I built</div>
+    <h2>Projects</h2>
+    <div class="project">
+      <h3>Net-Care <span style="font-size:20px;color:var(--page-ink-soft)">· client project · Oct 2025 – now</span></h3>
+      <p>Daycare management system for a real client: scheduling, attendance, staff workflows and parent messaging, with secure APIs and tested PostgreSQL models.</p>
+      <p class="tags">Python · FastAPI · React · PostgreSQL · <a href="https://github.com/Aviont3/Net-Care">GitHub ↗</a></p>
+    </div>
+    <div class="project">
+      <h3>Made It Out <span style="font-size:20px;color:var(--page-ink-soft)">· solo · Jul – Aug 2025</span></h3>
+      <p>Trip planner with auth, group chat and itineraries. Live flight search via the Amadeus API, and Gemini-generated travel plans driven from the Flask backend.</p>
+      <p class="tags">React · Flask · MongoDB · Tailwind · Gemini · <a href="https://github.com/Aviont3">GitHub ↗</a></p>
+    </div>
+    <div class="project">
+      <h3>Disconnect <span style="font-size:20px;color:var(--page-ink-soft)">· 4-person team · May 2025</span></h3>
+      <p>Productivity and accountability app with secure sign-in (bcrypt-hashed passwords) on a PERN stack.</p>
+      <p class="tags">PostgreSQL · Express · React · Node.js · <a href="https://github.com/Aviont3">GitHub ↗</a></p>
+    </div>
+    <svg class="float-r" width="120" height="70" viewBox="0 0 120 70" aria-hidden="true" style="position:absolute;right:36px;top:96px">
+      <path class="doodle red" d="M10 40 q30 -40 60 -10 t45 -5 M100 15 l15 10 -16 6"/>
+    </svg>
+    <div class="pnum">3</div>
+  </section>
+
+  <!-- PAGE 4: SKILLS & EXPERIENCE -->
+  <section class="page" data-title="Skills">
+    <div class="date">toolbox</div>
+    <h2>What I work with</h2>
+    <div class="skills">
+      <span>Python</span><span>JavaScript</span><span>TypeScript</span><span>SQL</span><span>React</span><span>Vue.js</span>
+      <span>Node / Express</span><span>Flask</span><span>FastAPI</span><span>PostgreSQL</span><span>MongoDB</span>
+      <span>AWS</span><span>GitHub Actions</span><span>Postman</span><span>Power BI</span>
+    </div>
+    <h3>Experience</h3>
+    <ul style="font-size:17px">
+      <li><b class="ink">Associate Engineer</b> · Jul 2026 – now — Resolve 40+ incidents a day, support identity &amp; access management, keep ServiceNow tickets clean for SLA reporting.</li>
+      <li><b class="ink">Google V-SWEP</b> · SWE Fellow · Mar – Aug 2026 — Weekly pair programming on debugging, optimization and DS&amp;A.</li>
+      <li><b class="ink">Prometheus (non-profit)</b> · QA Software Engineer · Dec 2025 – Mar 2026 — Led delivery of the TAP platform for 50+ teachers; refactored coupled components into reusable modules.</li>
+      <li><b class="ink">The Marcy Lab School</b> · SWE Fellow · Sep 2024 – Sep 2025 — 2,000 hours of full-stack and DS&amp;A coursework.</li>
+      <li><b class="ink">OBT</b> · Advanced Cloud Program · Feb – Jun 2026</li>
+      <li><b class="ink">Telus International</b> · Digital Content Analyst · Oct 2021 – Aug 2024</li>
+    </ul>
+    <svg width="140" height="90" viewBox="0 0 140 90" aria-hidden="true" style="position:absolute;right:40px;top:30px;transform:scale(.6)">
+      <path class="doodle" d="M30 70 l25 -45 25 45 z M40 52 h30"/>
+      <circle class="doodle red" cx="105" cy="40" r="18"/><path class="doodle red" d="M98 40 l5 6 10 -12"/>
+    </svg>
+    <div class="pnum">4</div>
+  </section>
+
+  <!-- PAGE 5: CONTACT -->
+  <section class="page" data-title="Contact">
+    <div class="date">say hi</div>
+    <h2>Let's build something together</h2>
+    <div class="row">
+      <div>
+        <p>✉ <a href="mailto:aviontewilliams@gmail.com">aviontewilliams@gmail.com</a></p>
+        <p>⌂ <a href="https://github.com/Aviont3">github.com/Aviont3</a></p>
+        <p>in <a href="https://www.linkedin.com/in/avionte-williams/" target="_blank">linkedin.com/in/avionte-williams</a></p>
+        <p>▤ <a href="https://flowcv.com/resume/g5rcqj85rv" target="_blank">View my résumé</a></p>
+      </div>
+      <div class="sticky">P.S. I reply fast — usually within a day.</div>
+    </div>
+    <svg width="200" height="80" viewBox="0 0 200 80" aria-hidden="true">
+      <path class="doodle" d="M10 60 c20 -50 40 30 60 -10 s30 -30 50 0 M130 50 l40 -30 M150 20 h20 v20"/>
+    </svg>
+    <div class="pnum">5</div>
+  </section>
+</div>
+
+<div class="controls">
+  <button id="prev">← back</button>
+  <span id="count">1 / 5</span>
+  <button id="next">next →</button>
+</div>
+
+<script>
+const pages=[...document.querySelectorAll('.page')];
+const book=document.getElementById('book'), tabs=document.getElementById('tabs');
+let cur=0;
+// size notebook to tallest page
+function size(){let h=0;pages.forEach(p=>{p.style.position='relative';h=Math.max(h,p.offsetHeight);p.style.position='';});book.style.height=h+'px';}
+pages.forEach((p,i)=>{p.style.zIndex=pages.length-i;
+  const b=document.createElement('button');b.className='tab';b.textContent=p.dataset.title;b.onclick=()=>go(i);tabs.appendChild(b);});
+function go(n){cur=Math.max(0,Math.min(pages.length-1,n));
+  pages.forEach((p,i)=>p.classList.toggle('flipped',i<cur));
+  [...tabs.children].forEach((t,i)=>t.setAttribute('aria-current',i===cur));
+  document.getElementById('count').textContent=(cur+1)+' / '+pages.length;
+  prev.disabled=cur===0;next.disabled=cur===pages.length-1;}
+prev.onclick=()=>go(cur-1);next.onclick=()=>go(cur+1);
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1);});
+addEventListener('resize',size);document.fonts&&document.fonts.ready.then(size);size();go(0);
+</script>
+</body>
+</html>
