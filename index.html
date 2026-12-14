@@ -3,9 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Avionte Williams — Software Engineer</title>
+<title>Avionte Williams — Full-Stack Software Engineer (Python/React)</title>
+<meta name="description" content="Avionte Williams, NYC full-stack engineer (Python, FastAPI, React, PostgreSQL). Google V-SWEP fellow, Marcy Lab alum, AWS Certified. Built Net-Care, a daycare management system for a real client.">
+<meta property="og:title" content="Avionte Williams — Full-Stack Software Engineer">
+<meta property="og:description" content="Python/React engineer in NYC. Projects, experience and contact info.">
+<meta property="og:url" content="https://aviont3.github.io">
+<meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Kalam:wght@300;400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --page-paper:#fdfcf6;
@@ -17,7 +22,7 @@
   --page-desk:#2b2d31;
   --page-sticky:#fff3a3;
   --page-hand:'Caveat','Comic Sans MS',cursive;
-  --page-body:'Kalam','Segoe Print','Bradley Hand',cursive;
+  --page-body:'Nunito','Segoe UI',system-ui,sans-serif;
   --lh:32px;
 }
 *{box-sizing:border-box}
@@ -56,7 +61,7 @@ h1,h2,h3{font-family:var(--page-hand);color:var(--page-ink);margin:0;font-weight
 h1{font-size:clamp(48px,9vw,86px);line-height:1}
 h2{font-size:clamp(36px,6vw,54px);line-height:var(--lh);margin-bottom:var(--lh)}
 h3{font-size:30px;line-height:var(--lh)}
-p,li{font-size:19px;margin:0 0 var(--lh)}
+p,li{font-size:18px;margin:0 0 var(--lh);color:#3a3c40}
 ul{padding-left:20px;margin:0 0 var(--lh)}
 a{color:var(--page-ink)}
 .ink{color:var(--page-ink)}
@@ -84,6 +89,15 @@ a{color:var(--page-ink)}
 .doodle.red{stroke:var(--page-margin)}
 .float-r{float:right;margin:0 0 10px 16px}
 
+.cta{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center}
+.btn{font-family:var(--page-hand);font-size:23px;line-height:1;padding:7px 16px;color:var(--page-ink);background:transparent;
+  border:2px solid var(--page-ink);border-radius:255px 15px 225px 15px/15px 225px 15px 255px;text-decoration:none;cursor:pointer}
+.btn:hover,.btn:focus-visible{background:var(--page-ink);color:var(--page-paper)}
+body.skim .notebook{height:auto!important;perspective:none}
+body.skim .page{position:relative;inset:auto;transform:none!important;opacity:1!important;pointer-events:auto;margin-bottom:28px;overflow:visible}
+body.skim .tabs,body.skim .controls{display:none}
+#exitSkim{display:none;position:fixed;top:14px;right:14px;z-index:20;background:var(--page-paper)}
+body.skim #exitSkim{display:block}
 /* controls */
 .controls{display:flex;gap:18px;align-items:center;margin-top:22px;color:#e9e6da;font-family:var(--page-hand);font-size:24px}
 .controls button{font-family:var(--page-hand);font-size:24px;background:none;color:#e9e6da;border:2px solid #e9e6da;
@@ -103,6 +117,7 @@ a{color:var(--page-ink)}
 </head>
 <body>
 
+<button class="btn" id="exitSkim" type="button">Back to notebook</button>
 <nav class="tabs" id="tabs"></nav>
 
 <div class="notebook" id="book">
@@ -110,14 +125,14 @@ a{color:var(--page-ink)}
 
   <!-- PAGE 1: COVER -->
   <section class="page" data-title="Hi!">
-    <div class="date">Dec 13, 2026</div>
+    <div class="date" id="today"></div>
     <p class="ink" style="font-family:var(--page-hand);font-size:30px">notes on...</p>
     <h1>Avionte<br>Williams</h1>
-    <p style="font-size:24px;margin-top:var(--lh)">NYC-based software engineer. I build <span class="underline">full-stack apps with React, Python and Node</span> — and I sketch them in a notebook first.</p>
+    <p style="font-size:22px;margin-top:var(--lh)"><b>Full-stack software engineer (Python · React · PostgreSQL) in NYC.</b> I built <span class="underline">a daycare management system for a real client</span>, and I sketch every app in a notebook first.</p>
     <div class="row">
       <div>
-        <p>→ Flip through: <b class="ink">About</b>, <b class="ink">Projects</b>, <b class="ink">Skills</b>, <b class="ink">Contact</b>.</p>
-        <p style="font-size:16px">(use the tabs, the buttons, or your ← → keys)</p>
+        <p class="cta"><a class="btn" href="mailto:aviontewilliams@gmail.com">Email me</a><a class="btn" href="https://flowcv.com/resume/g5rcqj85rv" target="_blank">Résumé</a><button class="btn" type="button" id="skim">Skip to résumé view</button></p>
+        <p style="font-size:15px">Or flip through the notebook with the tabs, the buttons below, or your ← → keys.</p>
       </div>
       <div class="sticky">Open to software engineering roles — let's talk!</div>
     </div>
@@ -139,7 +154,7 @@ a{color:var(--page-ink)}
         <p>Outside code I run a small tufting rug studio, where I design and make custom rugs by hand.</p>
       </div>
       <div>
-        <div class="sticky" style="transform:rotate(-3deg)">Currently:<br>• building <b>Net-Care</b><br>• Associate Engineer @ Nagarro<br>• practicing system design</div>
+        <div class="sticky" style="transform:rotate(-3deg)">Currently:<br>• building <b>Net-Care</b><br>• Associate Engineer @ Nagarro<br>• shipping Net-Care's food-program module</div>
         <svg width="190" height="130" viewBox="0 0 190 130" aria-hidden="true" style="margin-top:28px">
           <rect class="doodle" x="20" y="20" width="120" height="80" rx="6"/>
           <path class="doodle" d="M40 50 l15 12 -15 12 M65 76 h30"/>
@@ -163,7 +178,7 @@ a{color:var(--page-ink)}
     <div class="project">
       <h3>Made It Out <span style="font-size:20px;color:var(--page-ink-soft)">· solo · Jul – Aug 2025</span></h3>
       <p>Trip planner with auth, group chat and itineraries. Live flight search via the Amadeus API, and Gemini-generated travel plans driven from the Flask backend.</p>
-      <p class="tags">React · Flask · MongoDB · Tailwind · Gemini · <a href="https://github.com/Aviont3">GitHub ↗</a></p>
+      <p class="tags">React · Flask · MongoDB · Tailwind · Gemini · <a href="https://github.com/madeit-out/madeitoutV1" target="_blank">GitHub ↗</a></p>
     </div>
     <div class="project">
       <h3>Disconnect <span style="font-size:20px;color:var(--page-ink-soft)">· 4-person team · May 2025</span></h3>
@@ -229,6 +244,7 @@ a{color:var(--page-ink)}
 </div>
 
 <script>
+document.getElementById('today').textContent=new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
 const pages=[...document.querySelectorAll('.page')];
 const book=document.getElementById('book'), tabs=document.getElementById('tabs');
 let cur=0;
@@ -243,7 +259,9 @@ function go(n){cur=Math.max(0,Math.min(pages.length-1,n));
   prev.disabled=cur===0;next.disabled=cur===pages.length-1;}
 prev.onclick=()=>go(cur-1);next.onclick=()=>go(cur+1);
 addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1);});
-addEventListener('resize',size);document.fonts&&document.fonts.ready.then(size);size();go(0);
+function skim(on){document.body.classList.toggle('skim',on);if(on){window.scrollTo(0,0)}else{size();go(cur)}}
+document.getElementById('skim').onclick=()=>skim(true);document.getElementById('exitSkim').onclick=()=>skim(false);
+addEventListener('resize',()=>{if(!document.body.classList.contains('skim'))size()});document.fonts&&document.fonts.ready.then(size);size();go(0);
 </script>
 </body>
 </html>
